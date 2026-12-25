@@ -123,6 +123,12 @@ func TestNetBalancesEdgeCases(t *testing.T) {
 			wantErr:   true,
 			wantCheck: nil,
 		},
+		{
+			name:      "negative PaidCents",
+			shares:    []Share{{Name: "A", PaidCents: -100}, {Name: "B", PaidCents: 200}},
+			wantErr:   true,
+			wantCheck: nil,
+		},
 	}
 
 	for _, tt := range tests {

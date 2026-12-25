@@ -38,6 +38,11 @@ func NetBalances(shares []Share) (map[string]int, error) {
 	if shares == nil || len(shares) == 0 {
 		return nil, errors.New("shares slice must not be empty")
 	}
+	for _, s := range shares {
+		if s.PaidCents < 0 {
+			return nil, errors.New("PaidCents must not be negative")
+		}
+	}
 	total := 0
 	for _, s := range shares {
 		total += s.PaidCents
