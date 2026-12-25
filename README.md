@@ -68,5 +68,7 @@ Ben: -$3.00
 Cy: -$3.00
 ```
 
+> **Note:** This example output assumes the `FormatMoney` format spec ($1.23 / -$1.23 / $0.00), which is a crew proposal pending operator confirmation. Once `FormatMoney` is implemented, the output format will be verified and this example will be updated if needed.
+
 Asha paid $9.00 but only owes $3.00 (her share), so the group owes her $6.00.  
 Ben and Cy each owe $3.00 to settle the group's debt to Asha.
