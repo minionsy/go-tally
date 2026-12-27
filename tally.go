@@ -1,7 +1,10 @@
 // Package tally splits shared expenses in integer cents.
 package tally
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 // Share records how much one person paid, in cents.
 type Share struct {
@@ -56,4 +59,20 @@ func NetBalances(shares []Share) (map[string]int, error) {
 		out[s.Name] = s.PaidCents - each
 	}
 	return out, nil
+}
+
+// FormatMoney formats cents as a currency string.
+// Positive amounts are formatted as "$X.XX", negative amounts as "-$X.XX".
+func FormatMoney(cents int) string {
+	if cents < 0 {
+		return fmt.Sprintf("-%s", formatMoneyPositive(-cents))
+	}
+	return formatMoneyPositive(cents)
+}
+
+// formatMoneyPositive formats non-negative cents as a currency string.
+func formatMoneyPositive(cents int) string {
+	dollars := cents / 100
+	centsRemainder := cents % 100
+	return fmt.Sprintf("$%d.%02d", dollars, centsRemainder)
 }

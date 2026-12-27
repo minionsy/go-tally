@@ -14,6 +14,7 @@ Requires Go 1.22+.
 
 - `SplitEqually(totalCents, people)` — per-person share in cents.
 - `NetBalances(shares)` — who owes whom, in cents.
+- `FormatMoney(cents int)` — format cents as a currency string.
 
 ## Worked Example
 
@@ -42,7 +43,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("Per-person share: %d cents\n", perPerson)
+	fmt.Printf("Per-person share: %s\n", tally.FormatMoney(perPerson))
 
 	// Calculate who owes whom.
 	balances, err := tally.NetBalances(shares)
@@ -51,30 +52,22 @@ func main() {
 	}
 
 	// Display the settlement.
-	fmt.Println("\nSettlement (in cents):")
+	fmt.Println("\nSettlement (formatted):")
 	for name, cents := range balances {
-		fmt.Printf("%s: %d\n", name, cents)
+		fmt.Printf("%s: %s\n", name, tally.FormatMoney(cents))
 	}
 }
 ```
 
 **Output:**
 ```
-Per-person share: 300 cents
+Per-person share: $3.00
 
-Settlement (in cents):
-Asha: 600
-Ben: -300
-Cy: -300
+Settlement (formatted):
+Asha: $6.00
+Ben: -$3.00
+Cy: -$3.00
 ```
-
-> **Note:** The settlement amounts above are in integer cents. When formatted for display (via `tally.FormatMoney`, coming in issue #1), they will appear as:
-> - Per-person share: `$3.00`
-> - Asha: `$6.00`
-> - Ben: `-$3.00`
-> - Cy: `-$3.00`
->
-> The `FormatMoney` format spec ($1.23 / -$1.23 / $0.00) is confirmed in the sprint plan. Once `FormatMoney` is implemented and merged, this example will be updated to show the formatted output.
 
 Asha paid $9.00 but only owes $3.00 (her share), so the group owes her $6.00.  
 Ben and Cy each owe $3.00 to settle the group's debt to Asha.
