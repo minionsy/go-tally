@@ -22,11 +22,11 @@ func TestSplitEquallyRejectsZeroPeople(t *testing.T) {
 
 func TestSplitEquallyEdgeCases(t *testing.T) {
 	tests := []struct {
-		name      string
+		name       string
 		totalCents int
 		people     int
 		wantShare  int
-		wantErr    bool
+		wantError  bool
 	}{
 		{"divisible total", 1000, 4, 250, false},
 		{"non-divisible total", 10, 3, 3, false},
@@ -41,13 +41,13 @@ func TestSplitEquallyEdgeCases(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got, err := SplitEqually(tt.totalCents, tt.people)
-			if tt.wantErr && err == nil {
+			if tt.wantError && err == nil {
 				t.Fatalf("expected error, got none")
 			}
-			if !tt.wantErr && err != nil {
+			if !tt.wantError && err != nil {
 				t.Fatalf("unexpected error: %v", err)
 			}
-			if !tt.wantErr && got != tt.wantShare {
+			if !tt.wantError && got != tt.wantShare {
 				t.Fatalf("got %d, want %d", got, tt.wantShare)
 			}
 		})
@@ -96,10 +96,6 @@ func TestNetBalancesEdgeCases(t *testing.T) {
 			shares:  []Share{{Name: "X", PaidCents: 10}, {Name: "Y", PaidCents: 0}, {Name: "Z", PaidCents: 0}},
 			wantErr: false,
 			wantCheck: func(m map[string]int) bool {
-				// 10 cents / 3 people = 3 cents per person (1 cent remainder)
-				// X paid 10, owes 3, balance +7
-				// Y paid 0, owes 3, balance -3
-				// Z paid 0, owes 3, balance -3
 				return m["X"] == 7 && m["Y"] == -3 && m["Z"] == -3
 			},
 		},
