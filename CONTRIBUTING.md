@@ -10,6 +10,10 @@ To avoid stale-anchor failures and mechanical authoring errors:
 
 3. **Run tests locally before opening a PR.** Execute `go vet ./...` and `go test ./...` in your local clone before pushing a branch or opening a pull request. This catches syntax errors, vet violations, and test failures before they reach CI.
 
+## PR Deadline
+
+Pull requests must be opened no later than the sprint midpoint to allow time for review, CI, and merge before sprint close.
+
 ## Code Review
 
 All pull requests require peer review before merge. The merge gate enforces CI checks; only after peer approval and green tests does the operator review.
