@@ -18,23 +18,23 @@ func ExampleFormatMoney() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("Per-person share: %d cents\n", perPerson)
+	fmt.Printf("Per-person share: %s\n", tally.FormatMoney(perPerson))
 
 	balances, err := tally.NetBalances(shares)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	fmt.Println("\nSettlement (in cents):")
+	fmt.Println("\nSettlement:")
 	for _, name := range []string{"Asha", "Ben", "Cy"} {
-		fmt.Printf("%s: %d\n", name, balances[name])
+		fmt.Printf("%s: %s\n", name, tally.FormatMoney(balances[name]))
 	}
 
 	// Output:
-	// Per-person share: 300 cents
+	// Per-person share: $3.00
 	//
-	// Settlement (in cents):
-	// Asha: 600
-	// Ben: -300
-	// Cy: -300
+	// Settlement:
+	// Asha: $6.00
+	// Ben: -$3.00
+	// Cy: -$3.00
 }
